@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="default">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEBULA // SPACES</title>
+<meta name="description" content="Nebula Spaces — Riddick's TUI hub for the Spaces built in Muse: Sheet Music Transposer, Mac Mini Desktop, and the transposed student parts library.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="statusbar">
+  <span class="who">riddick@nebula</span>
+  <span>~/spaces</span>
+  <span>theme: <span class="theme-label" id="theme-name">default dark</span></span>
+  <span class="clock" id="clock">--:--:--</span>
+</div>
+
+<div class="wrap">
+
+  <header class="boot" id="home">
+    <pre class="ascii-title">NEBULA // SPACES</pre>
+    <p class="tagline"><span class="prompt">$</span> ./nebula --spaces — every Space, in one place. <span class="cursor" aria-hidden="true"></span></p>
+    <p class="tagline">A terminal-style hub for the Spaces built in Muse. The Spaces themselves live in Muse — this page links out to them and hosts the files they produce.</p>
+  </header>
+
+  <nav class="main" aria-label="Sections">
+    <a href="#home"><span class="key">[1]</span>Home</a>
+    <a href="#space-sheet-music-transposer"><span class="key">[2]</span>Sheet Music Transposer</a>
+    <a href="#space-mac-mini-desktop"><span class="key">[3]</span>Mac Mini Desktop</a>
+    <a href="#parts"><span class="key">[4]</span>Parts Library</a>
+    <a href="#about"><span class="key">[5]</span>About</a>
+  </nav>
+
+  <div class="themebar">
+    <label for="theme-select">theme &gt;</label>
+    <select id="theme-select" aria-label="Nebula theme">
+      <option value="default">default dark</option>
+      <option value="gruvbox">gruvbox</option>
+      <option value="catppuccin">catppuccin mocha</option>
+      <option value="nord">nord</option>
+      <option value="dracula">dracula</option>
+      <option value="rose-pine">rose pine</option>
+      <option value="monokai">monokai</option>
+    </select>
+    <span class="hint">keys: <kbd>1</kbd>–<kbd>5</kbd> jump to sections · theme is saved in your browser</span>
+  </div>
+
+  <main>
+    <!-- Space sections are rendered from spaces.json by app.js -->
+    <div id="spaces">
+      <p class="loading">$ loading spaces.json ...</p>
+    </div>
+
+    <section class="panel" id="parts">
+      <div class="panel-head">
+        <h2>Parts Library</h2>
+        <span class="slug">parts.json · <span id="part-count">…</span> parts</span>
+        <span class="status">[downloads]</span>
+      </div>
+      <div class="panel-body">
+        <p>Student parts transposed from alto sax to tenor sax with the Sheet Music Transposer. Real staff notation — printable PDF plus MusicXML for MuseScore. Not MIDI.</p>
+        <table class="parts">
+          <thead>
+            <tr><th>Piece</th><th>Transposition</th><th>Files</th></tr>
+          </thead>
+          <tbody id="parts-body">
+            <tr><td colspan="3" class="loading">$ loading parts.json ...</td></tr>
+          </tbody>
+        </table>
+        <p class="dim">Updated <span id="parts-updated">—</span> · files live in <code>parts/</code> · source: parts.json</p>
+      </div>
+    </section>
+
+    <section class="panel" id="about">
+      <div class="panel-head">
+        <h2>About</h2>
+        <span class="slug">README</span>
+      </div>
+      <div class="panel-body">
+        <p><strong>What this is.</strong> <code>nebula-spaces</code> is the public hub for Riddick's Muse Spaces, in the Nebula TUI aesthetic: JetBrains Mono + VT323, plain dark by default, with Gruvbox / Catppuccin / Nord / Dracula / Rose Pine / Monokai in the theme switcher.</p>
+        <p><strong>What it is not.</strong> The Spaces themselves are <em>not</em> hosted here — they run in Muse, which has no public URL for them. Each section links out with an “Open in Muse” button. What <em>is</em> hosted here is the catalogue (spaces.json) and the files the Spaces produce (the transposed parts in <code>parts/</code>).</p>
+        <p><strong>How it stays updated.</strong> This page is data-driven: <code>spaces.json</code> drives the Space sections and <code>parts.json</code> drives the Parts Library. Adding a Space = adding one entry to <code>spaces.json</code> and pushing to <code>main</code>; GitHub Pages rebuilds automatically. Full instructions in <a href="https://github.com/riddickburke/nebula-spaces/blob/main/README.md">README.md</a>.</p>
+        <p class="dim">Spaces on this page: <span id="space-count">…</span> · see <code>spaces.json</code> for the full registry.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><span class="prompt">$</span> nebula-spaces · updated 2026-12-03 · <code>spaces.json</code> drives this page · <a href="https://github.com/riddickburke/nebula-spaces">github.com/riddickburke/nebula-spaces</a></p>
+    <p>Built in the Nebula TUI style — dark, monospace, no gradients, no bubbly cards.</p>
+  </footer>
+
+</div>
+
+<noscript>
+  <p style="padding: 1em; color: #d9a441;">This page renders its Space sections and Parts Library from spaces.json / parts.json with JavaScript. Enable JavaScript, or read those two files directly.</p>
+</noscript>
+
+<script src="app.js"></script>
+</body>
+</html>
